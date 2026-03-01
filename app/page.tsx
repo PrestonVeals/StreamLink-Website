@@ -98,7 +98,7 @@ export default async function HomePage() {
                 backgroundClip: "text",
               }}
             >
-              One Team.
+              Your Creators.
             </span>
             <span
               className="block text-5xl sm:text-6xl md:text-7xl mt-1"
@@ -110,7 +110,7 @@ export default async function HomePage() {
                 filter: "drop-shadow(0 0 30px rgba(139,92,246,0.35))",
               }}
             >
-              Every Game.
+              All in One Place.
             </span>
           </h1>
 
@@ -118,8 +118,7 @@ export default async function HomePage() {
             className="text-lg sm:text-xl max-w-2xl mx-auto mb-12 leading-relaxed"
             style={{ color: "rgba(255,255,255,0.50)" }}
           >
-            StreamLink is a multi-game stream team — a crew of creators and players
-            building something real together, starting casual and growing with intention.
+            Find creators you&apos;ll love.
           </p>
 
           {/* CTA */}
@@ -144,7 +143,7 @@ export default async function HomePage() {
           <span className="text-[10px] tracking-[0.2em] uppercase">Scroll</span>
           <div
             className="w-px h-8"
-            style={{ background: "linear-gradient(to bottom, rgba(255,255,255,0.25), transparent)" }}
+            style={{ background: "linear-gradient(to top, rgba(255,255,255,0.25), transparent)" }}
           />
         </div>
       </section>
@@ -508,21 +507,21 @@ export default async function HomePage() {
                   Who We Are
                 </h2>
                 <p className="leading-relaxed mb-4" style={{ color: "rgba(255,255,255,0.55)" }}>
-                  StreamLink is a multi-game stream team — a crew of creators and players
-                  who are in it together. Not a directory. Not a brand. A team.
+                  StreamLink is a community built for discovering content creators — from
+                  Twitch and YouTube to TikTok and beyond.
                 </p>
                 <p className="leading-relaxed" style={{ color: "rgba(255,255,255,0.45)" }}>
-                  We started casual and we&apos;re growing into something real. Every member
-                  brings something to the roster — whether they stream, play, or both.
+                  Browse creators, follow their schedules, catch them live, and be part
+                  of a community that supports them every step of the way.
                 </p>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 {[
-                  { label: "Casual Roots", sub: "where we started", bg: "rgba(139,92,246,0.12)", border: "rgba(139,92,246,0.22)", text: "rgba(196,181,253,0.9)" },
-                  { label: "Growth Minded", sub: "always building", bg: "rgba(99,102,241,0.12)", border: "rgba(99,102,241,0.22)", text: "rgba(165,180,252,0.9)" },
-                  { label: "Creator-Led", sub: "streamers at the core", bg: "rgba(124,58,237,0.12)", border: "rgba(124,58,237,0.22)", text: "rgba(216,180,254,0.9)" },
-                  { label: "Multi-Game", sub: "no single title", bg: "rgba(91,33,182,0.12)", border: "rgba(91,33,182,0.22)", text: "rgba(233,213,255,0.9)" },
+                  { label: "Discover",      sub: "find new creators",       bg: "rgba(139,92,246,0.12)", border: "rgba(139,92,246,0.22)", text: "rgba(196,181,253,0.9)" },
+                  { label: "Community",     sub: "built together",           bg: "rgba(99,102,241,0.12)", border: "rgba(99,102,241,0.22)", text: "rgba(165,180,252,0.9)" },
+                  { label: "All Platforms", sub: "Twitch, YouTube & more",   bg: "rgba(124,58,237,0.12)", border: "rgba(124,58,237,0.22)", text: "rgba(216,180,254,0.9)" },
+                  { label: "Live Schedules", sub: "never miss a stream",     bg: "rgba(91,33,182,0.12)", border: "rgba(91,33,182,0.22)", text: "rgba(233,213,255,0.9)" },
                 ].map((p) => (
                   <div
                     key={p.label}

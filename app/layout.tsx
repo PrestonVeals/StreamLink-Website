@@ -5,8 +5,8 @@ import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
-  title: "StreamLink — Multi-Game Stream Team",
-  description: "StreamLink is a multi-game stream team where creators and players connect, collaborate, and grow together.",
+  title: "StreamLink — Discover Creators, Join the Community",
+  description: "Discover your next favorite creator on StreamLink. Explore live streams, schedules, and a growing community of content creators across every platform.",
   keywords: ["stream team", "gaming", "streamers", "creators", "twitch", "kick", "youtube", "growth", "casual", "multi-game"],
   icons: { icon: "/favicon.webp" },
   openGraph: {

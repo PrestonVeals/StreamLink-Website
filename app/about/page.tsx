@@ -6,19 +6,19 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "About Us — StreamLink",
-  description: "Learn about StreamLink — a multi-game stream team where creators and players connect, collaborate, and grow.",
+  description: "Learn about StreamLink — a community built for discovering content creators across Twitch, YouTube, TikTok, and more.",
 };
 
 const DEFAULTS = {
-  about_heading: "One team. Every game.",
-  about_tagline: "StreamLink is a multi-game stream team — a crew of creators and players who stream, grind, and grow together.",
-  about_mission: "Stream teams shouldn't be built for one game or one platform. We built StreamLink to be a home for creators and players across every game — starting casual, growing into something real. One team. Every platform.",
-  about_f1_title: "Connect",
-  about_f1_desc: "Find your teammates and fellow creators across every major platform. One place to see who's on the team and how to get involved.",
-  about_f2_title: "Collaborate",
-  about_f2_desc: "From chill sessions to coordinated streams, StreamLink brings the team together — no matter the game.",
+  about_heading: "Your Creators. All in One Place.",
+  about_tagline: "Find creators you'll love.",
+  about_mission: "We built StreamLink because finding great creators shouldn't be hard. Whether you're into gaming, art, music, or just about anything else — there's a creator out there for you. StreamLink brings them together in one place, with schedules, live status, and a community that has your back.",
+  about_f1_title: "Discover",
+  about_f1_desc: "Browse creators across every major platform. Find someone new to watch, follow their schedule, and never miss a stream.",
+  about_f2_title: "Connect",
+  about_f2_desc: "More than a directory — StreamLink is a community. Get involved, hang out, and be part of something bigger.",
   about_f3_title: "Grow",
-  about_f3_desc: "Level up together. Whether you're building an audience or just finding your footing, the team grows with you.",
+  about_f3_desc: "For creators, StreamLink is a launchpad. Get in front of new audiences and grow alongside a community that supports you.",
 };
 
 function get(key: keyof typeof DEFAULTS): string {
@@ -55,8 +55,30 @@ export default function AboutPage() {
         <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(ellipse 70% 60% at 50% 50%, rgba(124,58,237,0.12) 0%, transparent 70%)" }} />
         <div className="relative">
           <p className="text-xs font-semibold tracking-[0.2em] uppercase mb-5" style={{ color: "rgba(167,139,250,0.65)" }}>About Us</p>
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold leading-tight tracking-tight mb-6" style={{ background: "linear-gradient(135deg, #ffffff 0%, #c4b5fd 60%, #8b5cf6 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>
-            {heading}
+          <h1 className="font-extrabold mb-6 leading-[1.05] tracking-tight">
+            <span
+              className="block text-4xl sm:text-5xl md:text-6xl"
+              style={{
+                background: "linear-gradient(to bottom, #ffffff 0%, rgba(255,255,255,0.75) 100%)",
+                WebkitBackgroundClip: "text",
+                WebkitTextFillColor: "transparent",
+                backgroundClip: "text",
+              }}
+            >
+              Your Creators.
+            </span>
+            <span
+              className="block text-4xl sm:text-5xl md:text-6xl mt-1"
+              style={{
+                background: "linear-gradient(135deg, #c4b5fd 0%, #8b5cf6 40%, #7c3aed 100%)",
+                WebkitBackgroundClip: "text",
+                WebkitTextFillColor: "transparent",
+                backgroundClip: "text",
+                filter: "drop-shadow(0 0 30px rgba(139,92,246,0.35))",
+              }}
+            >
+              All in One Place.
+            </span>
           </h1>
           <p className="text-lg sm:text-xl max-w-2xl mx-auto leading-relaxed" style={{ color: "rgba(255,255,255,0.45)" }}>
             {tagline}
