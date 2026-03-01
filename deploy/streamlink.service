@@ -1,0 +1,30 @@
+# Systemd service — alternative to PM2 if you prefer native process management
+#
+# Install:
+#   sudo cp streamlink.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable streamlink
+#   sudo systemctl start streamlink
+#
+# Logs:
+#   journalctl -u streamlink -f
+
+[Unit]
+Description=StreamLink Web
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+WorkingDirectory=/var/www/streamlink
+EnvironmentFile=/var/www/streamlink/.env.local
+ExecStart=/usr/bin/node node_modules/.bin/next start
+Restart=on-failure
+RestartSec=5s
+
+# Harden the service
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
