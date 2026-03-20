@@ -7,11 +7,11 @@ import { FF, Toast, RowActions } from "./StreamersTab";
 type SponsorTier = "gold" | "silver" | "bronze";
 
 interface Sponsor {
-  id: number; name: string; logo_url: string | null;
+  id: number; name: string; description: string | null; logo_url: string | null;
   website_url: string | null; tier: SponsorTier; created_at: string;
 }
 
-const empty = { name: "", logo_url: "", website_url: "", tier: "bronze" as SponsorTier };
+const empty = { name: "", description: "", logo_url: "", website_url: "", tier: "bronze" as SponsorTier };
 
 const TIER_LABELS: Record<SponsorTier, string> = { gold: "🥇 Gold", silver: "🥈 Silver", bronze: "🥉 Bronze" };
 
@@ -30,7 +30,7 @@ export default function SponsorsTab({ initialSponsors }: { initialSponsors: Spon
 
   function startEdit(s: Sponsor) {
     setEditingId(s.id);
-    setForm({ name: s.name, logo_url: s.logo_url || "", website_url: s.website_url || "", tier: s.tier });
+    setForm({ name: s.name, description: s.description || "", logo_url: s.logo_url || "", website_url: s.website_url || "", tier: s.tier });
   }
 
   function cancelEdit() { setEditingId(null); setForm(empty); }
@@ -40,7 +40,7 @@ export default function SponsorsTab({ initialSponsors }: { initialSponsors: Spon
     if (!form.name.trim()) { setMsg({ text: "Name is required.", ok: false }); return; }
     setSaving(true);
     try {
-      const payload = { name: form.name.trim(), logo_url: form.logo_url || null, website_url: form.website_url || null, tier: form.tier };
+      const payload = { name: form.name.trim(), description: form.description.trim() || null, logo_url: form.logo_url || null, website_url: form.website_url || null, tier: form.tier };
       const res = await fetch(editingId !== null ? `/api/sponsors/${editingId}` : "/api/sponsors", { method: editingId !== null ? "PUT" : "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
       if (!res.ok) throw new Error((await res.json()).error || "Failed");
       setMsg({ text: editingId !== null ? "Sponsor updated!" : "Sponsor added!", ok: true });
@@ -65,6 +65,7 @@ export default function SponsorsTab({ initialSponsors }: { initialSponsors: Spon
             <h2 className="text-lg font-semibold text-white mb-5">{editingId !== null ? "Edit Sponsor" : "Add Sponsor"}</h2>
             <form onSubmit={handleSubmit} className="flex flex-col gap-4">
               <FF label="Name *"><input className="input-glass" placeholder="Sponsor name" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} required /></FF>
+              <FF label="Description"><textarea className="input-glass resize-none" rows={3} placeholder="Short description..." value={form.description} onChange={e => setForm({ ...form, description: e.target.value })} /></FF>
               <FF label="Tier">
                 <select className="input-glass" value={form.tier} onChange={e => setForm({ ...form, tier: e.target.value as SponsorTier })}>
                   <option value="gold">Gold</option>

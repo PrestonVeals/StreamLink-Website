@@ -40,6 +40,7 @@ export async function POST(request: NextRequest) {
     });
 
     logAudit({ username: session.username ?? "unknown", action: "create", resource: "streamer", resource_name: streamer.name, details: null });
+
     return NextResponse.json(streamer, { status: 201 });
   } catch (error) {
     console.error("POST /api/streamers error:", error);

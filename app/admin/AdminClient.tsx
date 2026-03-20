@@ -9,7 +9,8 @@ import TeamTab from "./TeamTab";
 import AnnouncementsTab from "./AnnouncementsTab";
 import AuditTab from "./AuditTab";
 import UsersTab from "./UsersTab";
-import type { Streamer, TeamMember, Announcement, AuditEntry } from "@/lib/db";
+import GameServersTab from "./GameServersTab";
+import type { Streamer, TeamMember, Announcement, AuditEntry, GameServer } from "@/lib/db";
 import type { AdminRole } from "@/lib/auth";
 
 interface Partner {
@@ -35,14 +36,15 @@ interface Props {
   initialAnnouncements: Announcement[];
   initialAuditLog: AuditEntry[];
   initialAdminUsers: AdminUserSafe[];
+  initialGameServers: GameServer[];
 }
 
-type Tab = "announcements" | "streamers" | "partners" | "sponsors" | "team" | "settings" | "audit" | "users";
+type Tab = "announcements" | "streamers" | "partners" | "sponsors" | "team" | "game-servers" | "settings" | "audit" | "users";
 type LoginStep = "password" | "totp" | "setup-qr" | "setup-backup" | "setup-verify";
 
 export default function AdminClient({
   initialStreamers, initialPartners, initialSponsors, initialSettings, initialTeam,
-  initialAnnouncements, initialAuditLog, initialAdminUsers,
+  initialAnnouncements, initialAuditLog, initialAdminUsers, initialGameServers,
 }: Props) {
   const [authenticated, setAuthenticated] = useState(false);
   const [authChecked, setAuthChecked] = useState(false);
@@ -279,10 +281,11 @@ export default function AdminClient({
 
   const TABS: { id: Tab; label: string; superadminOnly?: boolean }[] = [
     { id: "announcements", label: "Announcements" },
-    { id: "streamers",     label: "Streamers"     },
+    { id: "streamers",     label: "Creators"      },
     { id: "partners",      label: "Partners"      },
     { id: "sponsors",      label: "Sponsors"      },
     { id: "team",          label: "Our Team"      },
+    { id: "game-servers",  label: "Game Servers"  },
     { id: "settings",      label: "Settings"      },
     { id: "audit",         label: "Audit Log"     },
     { id: "users",         label: "Users",        superadminOnly: true },
@@ -594,7 +597,7 @@ export default function AdminClient({
       {/* Stats overview */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
         {[
-          { label: "Streamers",    value: initialStreamers.length,                           color: "rgba(139,92,246," },
+          { label: "Creators",     value: initialStreamers.length,                           color: "rgba(139,92,246," },
           { label: "Team Members", value: initialTeam.length,                                color: "rgba(99,102,241,"  },
           { label: "Live Anncts",  value: initialAnnouncements.filter(a => a.active).length, color: "rgba(16,185,129,"  },
           { label: "Partners",     value: initialPartners.length,                            color: "rgba(245,158,11,"  },
@@ -636,6 +639,7 @@ export default function AdminClient({
         {activeTab === "team"          && <TeamTab          initialTeam={initialTeam} />}
         {activeTab === "settings"      && <SettingsTab      initialSettings={initialSettings} currentRole={currentRole} />}
         {activeTab === "audit"         && <AuditTab         initialLog={initialAuditLog} />}
+        {activeTab === "game-servers"  && <GameServersTab   initialServers={initialGameServers} />}
         {activeTab === "users" && currentRole === "superadmin" && (
           <UsersTab initialUsers={initialAdminUsers} currentUsername={currentUser} />
         )}

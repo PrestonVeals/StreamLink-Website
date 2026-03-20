@@ -49,14 +49,29 @@ export type SponsorTier = "gold" | "silver" | "bronze";
 export interface Sponsor {
   id: number;
   name: string;
+  description: string | null;
   logo_url: string | null;
   website_url: string | null;
   tier: SponsorTier;
   created_at: string;
 }
 
+export type GameServerStatus = "online" | "offline" | "maintenance" | "restarting";
+
+export interface GameServer {
+  id: number;
+  name: string;
+  ip: string;
+  port: number;
+  game_type: string;
+  description: string | null;
+  status: GameServerStatus;
+  sort_order: number;
+  created_at: string;
+}
+
 export type AuditAction = "create" | "update" | "delete";
-export type AuditResource = "streamer" | "team" | "partner" | "sponsor" | "announcement" | "settings" | "admin_user" | "schedule";
+export type AuditResource = "streamer" | "team" | "partner" | "sponsor" | "announcement" | "settings" | "admin_user" | "schedule" | "game_server";
 
 export interface AuditEntry {
   id: number;
@@ -130,6 +145,7 @@ interface DbData {
   auditLog: AuditEntry[];
   adminUsers: AdminUser[];
   schedule: ScheduleEntry[];
+  gameServers: GameServer[];
   nextId: number;
   nextPartnerId: number;
   nextSponsorId: number;
@@ -138,6 +154,7 @@ interface DbData {
   nextAuditId: number;
   nextAdminUserId: number;
   nextScheduleId: number;
+  nextGameServerId: number;
   settings: Record<string, string>;
 }
 
@@ -170,11 +187,11 @@ function getDb(): LowSync<DbData> & { data: DbData } {
       }));
       dbInstance.data = {
         streamers: [], partners: [], sponsors: [], team: [], announcements: [], auditLog: [],
-        adminUsers, schedule: [],
+        adminUsers, schedule: [], gameServers: [],
         nextId: 1, nextPartnerId: 1, nextSponsorId: 1, nextTeamId: 1,
         nextAnnouncementId: 1, nextAuditId: 1,
         nextAdminUserId: adminUsers.length + 1,
-        nextScheduleId: 1,
+        nextScheduleId: 1, nextGameServerId: 1,
         settings: {},
       };
       dbInstance.write();
@@ -192,8 +209,14 @@ function getDb(): LowSync<DbData> & { data: DbData } {
       if (dbInstance.data.nextAnnouncementId === undefined) { dbInstance.data.nextAnnouncementId = 1; dirty = true; }
       if (!dbInstance.data.auditLog)                        { dbInstance.data.auditLog = []; dirty = true; }
       if (dbInstance.data.nextAuditId === undefined)        { dbInstance.data.nextAuditId = 1; dirty = true; }
-      if (!dbInstance.data.schedule)                        { dbInstance.data.schedule = []; dirty = true; }
-      if (dbInstance.data.nextScheduleId === undefined)     { dbInstance.data.nextScheduleId = 1; dirty = true; }
+      if (!dbInstance.data.schedule)                          { dbInstance.data.schedule = []; dirty = true; }
+      if (dbInstance.data.nextScheduleId === undefined)       { dbInstance.data.nextScheduleId = 1; dirty = true; }
+      if (!dbInstance.data.gameServers)                       { dbInstance.data.gameServers = []; dirty = true; }
+      if (dbInstance.data.nextGameServerId === undefined)     { dbInstance.data.nextGameServerId = 1; dirty = true; }
+      // Add description to existing sponsors
+      for (const s of dbInstance.data.sponsors) {
+        if ((s as { description?: string | null }).description === undefined) { s.description = null; dirty = true; }
+      }
       // Seed admin users from env if none exist
       if (!dbInstance.data.adminUsers || dbInstance.data.adminUsers.length === 0) {
         const envUsers = parseAdminUsersEnv();
@@ -730,6 +753,58 @@ export function logAudit(entry: Omit<AuditEntry, "id" | "timestamp">): void {
 export function getAuditLog(): AuditEntry[] {
   const db = getDb(); db.read();
   return [...(db.data?.auditLog ?? [])].reverse();
+}
+
+// ─── Game Servers ─────────────────────────────────────────────────
+
+export function getAllGameServers(): GameServer[] {
+  const db = getDb(); db.read();
+  return [...(db.data?.gameServers ?? [])].sort((a, b) => a.sort_order - b.sort_order);
+}
+
+export function getGameServerById(id: number): GameServer | undefined {
+  const db = getDb(); db.read();
+  return db.data?.gameServers.find((s) => s.id === id);
+}
+
+export function createGameServer(input: Omit<GameServer, "id" | "sort_order" | "created_at">): GameServer {
+  const db = getDb(); db.read();
+  const server: GameServer = {
+    ...input,
+    id: db.data.nextGameServerId,
+    sort_order: db.data.gameServers.length,
+    created_at: new Date().toISOString(),
+  };
+  db.data.gameServers.push(server);
+  db.data.nextGameServerId += 1;
+  db.write();
+  return server;
+}
+
+export function updateGameServer(id: number, input: Partial<Omit<GameServer, "id" | "sort_order" | "created_at">>): GameServer | undefined {
+  const db = getDb(); db.read();
+  const index = db.data.gameServers.findIndex((s) => s.id === id);
+  if (index === -1) return undefined;
+  db.data.gameServers[index] = { ...db.data.gameServers[index], ...input };
+  db.write();
+  return db.data.gameServers[index];
+}
+
+export function deleteGameServer(id: number): boolean {
+  const db = getDb(); db.read();
+  const before = db.data.gameServers.length;
+  db.data.gameServers = db.data.gameServers.filter((s) => s.id !== id);
+  db.write();
+  return db.data.gameServers.length < before;
+}
+
+export function reorderGameServers(orderedIds: number[]): void {
+  const db = getDb(); db.read();
+  orderedIds.forEach((id, index) => {
+    const s = db.data.gameServers.find((x) => x.id === id);
+    if (s) s.sort_order = index;
+  });
+  db.write();
 }
 
 // ─── Backup / Restore ─────────────────────────────────────────────

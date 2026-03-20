@@ -3,10 +3,10 @@ import AdminClient from "./AdminClient";
 import {
   getAllStreamers, getAllPartners, getAllSponsors, getAllTeamMembers,
   getAllAnnouncements, getAuditLog, getSetting, SETTINGS_KEYS,
-  getAllAdminUsers,
+  getAllAdminUsers, getAllGameServers,
 } from "@/lib/db";
 import { verifySessionToken, SESSION_COOKIE } from "@/lib/auth";
-import type { Streamer, Partner, Sponsor, TeamMember, Announcement, AuditEntry } from "@/lib/db";
+import type { Streamer, Partner, Sponsor, TeamMember, Announcement, AuditEntry, GameServer } from "@/lib/db";
 import type { AdminRole } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
@@ -20,6 +20,7 @@ export default async function AdminPage() {
   let auditLog: AuditEntry[] = [];
   let settings: Record<string, string> = {};
   let adminUsers: { id: number; username: string; role: AdminRole; created_at: string; totp_enabled: boolean }[] = [];
+  let gameServers: GameServer[] = [];
 
   try {
     streamers     = getAllStreamers();
@@ -28,6 +29,7 @@ export default async function AdminPage() {
     team          = getAllTeamMembers();
     announcements = getAllAnnouncements();
     auditLog      = getAuditLog();
+    gameServers   = getAllGameServers();
     settings      = Object.fromEntries(SETTINGS_KEYS.map((key) => [key, getSetting(key) ?? ""]));
 
     // Fetch admin users only if requester is superadmin
@@ -53,6 +55,7 @@ export default async function AdminPage() {
       initialAuditLog={auditLog}
       initialSettings={settings}
       initialAdminUsers={adminUsers}
+      initialGameServers={gameServers}
     />
   );
 }

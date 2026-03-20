@@ -28,7 +28,8 @@ export default function Footer() {
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-3 text-sm text-white/40">
-            <Link href="/streamers" className="hover:text-white/70 transition-colors">Streamers</Link>
+            <Link href="/streamers" className="hover:text-white/70 transition-colors">Creators</Link>
+            <Link href="/game-servers" className="hover:text-white/70 transition-colors">Game Servers</Link>
             <Link href="/team" className="hover:text-white/70 transition-colors">Our Team</Link>
             <Link href="/partners" className="hover:text-white/70 transition-colors">Partners</Link>
             <Link href="/sponsors" className="hover:text-white/70 transition-colors">Sponsors</Link>

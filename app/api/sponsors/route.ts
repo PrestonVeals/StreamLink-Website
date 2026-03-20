@@ -18,7 +18,7 @@ export async function POST(request: NextRequest) {
     }
     const tier = ["gold", "silver", "bronze"].includes(body.tier) ? body.tier : "bronze";
     const session = verifySessionToken(token ?? "");
-    const sponsor = createSponsor({ name: body.name.trim(), logo_url: body.logo_url || null, website_url: body.website_url || null, tier });
+    const sponsor = createSponsor({ name: body.name.trim(), description: body.description?.trim() || null, logo_url: body.logo_url || null, website_url: body.website_url || null, tier });
     logAudit({ username: session.username ?? "unknown", action: "create", resource: "sponsor", resource_name: sponsor.name, details: `${tier} tier` });
     return NextResponse.json(sponsor, { status: 201 });
   } catch {

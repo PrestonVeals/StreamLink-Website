@@ -11,7 +11,8 @@ export default function Navbar() {
 
   const links = [
     { href: "/", label: "Home" },
-    { href: "/streamers", label: "Streamers" },
+    { href: "/streamers", label: "Creators" },
+    { href: "/game-servers", label: "Game Servers" },
     { href: "/schedule", label: "Schedule" },
     { href: "/team", label: "Our Team" },
     { href: "/partners", label: "Partners" },

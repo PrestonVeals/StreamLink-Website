@@ -8,7 +8,7 @@ import StreamersClient from "./StreamersClient";
 const JS_DAY_TO_NAME = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 
 export const metadata: Metadata = {
-  title: "Streamers — StreamLink",
+  title: "Creators — StreamLink",
   description: "Meet the StreamLink roster — creators and players streaming across Twitch, Kick, YouTube, and more.",
 };
 
@@ -72,7 +72,7 @@ export default async function StreamersPage() {
                 backgroundClip: "text",
               }}
             >
-              Streamers
+              Creators
             </h1>
           </div>
           {streamers.length > 0 && (

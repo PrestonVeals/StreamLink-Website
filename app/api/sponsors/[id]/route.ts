@@ -16,6 +16,7 @@ export async function PUT(request: NextRequest, { params }: RouteContext) {
   const body = await request.json();
   const updated = updateSponsor(id, {
     name: body.name?.trim() || undefined,
+    description: body.description !== undefined ? body.description?.trim() || null : undefined,
     logo_url: body.logo_url !== undefined ? body.logo_url || null : undefined,
     website_url: body.website_url !== undefined ? body.website_url || null : undefined,
     tier: ["gold", "silver", "bronze"].includes(body.tier) ? body.tier : undefined,
