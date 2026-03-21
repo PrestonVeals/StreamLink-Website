@@ -19,7 +19,7 @@ interface Partner {
 }
 
 interface Sponsor {
-  id: number; name: string; logo_url: string | null;
+  id: number; name: string; description: string | null; logo_url: string | null;
   website_url: string | null; tier: "gold" | "silver" | "bronze"; created_at: string;
 }
 
