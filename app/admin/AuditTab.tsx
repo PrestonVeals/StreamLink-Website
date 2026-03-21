@@ -18,6 +18,7 @@ const RESOURCE_LABELS: Record<AuditResource, string> = {
   settings:     "Settings",
   admin_user:   "Admin User",
   schedule:     "Schedule",
+  game_server:  "Game Server",
 };
 
 function formatTime(iso: string) {
