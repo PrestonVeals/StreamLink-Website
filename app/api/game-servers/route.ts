@@ -43,7 +43,7 @@ export async function POST(req: NextRequest) {
       status: status || "online",
     });
 
-    logAudit({ username: session.username, action: "create", resource: "game_server", resource_name: server.name, details: null });
+    logAudit({ username: session.username ?? "unknown", action: "create", resource: "game_server", resource_name: server.name, details: null });
 
     return NextResponse.json(server, { status: 201 });
   } catch {

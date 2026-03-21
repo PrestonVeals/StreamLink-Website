@@ -34,7 +34,7 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
       ...(status !== undefined && { status }),
     });
     if (!updated) return NextResponse.json({ error: "Not found" }, { status: 404 });
-    logAudit({ username: session.username, action: "update", resource: "game_server", resource_name: updated.name, details: null });
+    logAudit({ username: session.username ?? "unknown", action: "update", resource: "game_server", resource_name: updated.name, details: null });
     return NextResponse.json(updated);
   } catch {
     return NextResponse.json({ error: "Failed to update game server" }, { status: 500 });
@@ -51,7 +51,7 @@ export async function DELETE(_req: NextRequest, { params }: { params: Promise<{ 
   if (!server) return NextResponse.json({ error: "Not found" }, { status: 404 });
 
   deleteGameServer(numId);
-  logAudit({ username: session.username, action: "delete", resource: "game_server", resource_name: server.name, details: null });
+  logAudit({ username: session.username ?? "unknown", action: "delete", resource: "game_server", resource_name: server.name, details: null });
 
   return NextResponse.json({ ok: true });
 }
