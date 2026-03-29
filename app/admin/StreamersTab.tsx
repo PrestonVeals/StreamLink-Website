@@ -8,7 +8,7 @@ interface Streamer {
   id: number; name: string; avatar_url: string | null; description: string | null;
   twitch_url: string | null; kick_url: string | null; youtube_url: string | null;
   twitter_url: string | null; facebook_url: string | null; instagram_url: string | null;
-  tags: string | null; featured: boolean; created_at: string;
+  tiktok_url: string | null; tags: string | null; featured: boolean; created_at: string;
 }
 
 const DAYS: DayOfWeek[] = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
@@ -36,7 +36,7 @@ const TIMEZONES: { value: string; label: string }[] = [
   { value: "NZST", label: "NZST (UTC+12)" },
 ];
 
-const emptyForm = { name: "", avatar_url: "", description: "", twitch_url: "", kick_url: "", youtube_url: "", twitter_url: "", facebook_url: "", instagram_url: "", tags: "" };
+const emptyForm = { name: "", avatar_url: "", description: "", twitch_url: "", kick_url: "", youtube_url: "", twitter_url: "", facebook_url: "", instagram_url: "", tiktok_url: "", tags: "" };
 const emptySlot = { day: "Monday" as DayOfWeek, start_time: "18:00", end_time: "20:00", platforms: ["Twitch"] as string[], timezone: "UTC", notes: "" };
 
 export default function StreamersTab({ initialStreamers }: { initialStreamers: Streamer[] }) {
@@ -71,7 +71,7 @@ export default function StreamersTab({ initialStreamers }: { initialStreamers: S
 
   function startEdit(s: Streamer) {
     setEditingId(s.id);
-    setForm({ name: s.name, avatar_url: s.avatar_url || "", description: s.description || "", twitch_url: s.twitch_url || "", kick_url: s.kick_url || "", youtube_url: s.youtube_url || "", twitter_url: s.twitter_url || "", facebook_url: s.facebook_url || "", instagram_url: s.instagram_url || "", tags: s.tags ? JSON.parse(s.tags).join(", ") : "" });
+    setForm({ name: s.name, avatar_url: s.avatar_url || "", description: s.description || "", twitch_url: s.twitch_url || "", kick_url: s.kick_url || "", youtube_url: s.youtube_url || "", twitter_url: s.twitter_url || "", facebook_url: s.facebook_url || "", instagram_url: s.instagram_url || "", tiktok_url: s.tiktok_url || "", tags: s.tags ? JSON.parse(s.tags).join(", ") : "" });
     setShowSlotForm(false); setEditingSlotId(null); setSlotForm(emptySlot);
     fetchSchedule(s.id);
     setTimeout(() => formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 100);
@@ -89,7 +89,7 @@ export default function StreamersTab({ initialStreamers }: { initialStreamers: S
     setSaving(true);
     try {
       const tags = form.tags ? form.tags.split(",").map(t => t.trim()).filter(Boolean) : [];
-      const payload = { name: form.name.trim(), avatar_url: form.avatar_url || null, description: form.description || null, twitch_url: form.twitch_url || null, kick_url: form.kick_url || null, youtube_url: form.youtube_url || null, twitter_url: form.twitter_url || null, facebook_url: form.facebook_url || null, instagram_url: form.instagram_url || null, tags };
+      const payload = { name: form.name.trim(), avatar_url: form.avatar_url || null, description: form.description || null, twitch_url: form.twitch_url || null, kick_url: form.kick_url || null, youtube_url: form.youtube_url || null, twitter_url: form.twitter_url || null, facebook_url: form.facebook_url || null, instagram_url: form.instagram_url || null, tiktok_url: form.tiktok_url || null, tags };
       const res = await fetch(editingId !== null ? `/api/streamers/${editingId}` : "/api/streamers", { method: editingId !== null ? "PUT" : "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
       if (!res.ok) throw new Error((await res.json()).error || "Failed");
       setSuccess(editingId !== null ? "Streamer updated!" : "Streamer added!");
@@ -169,7 +169,7 @@ export default function StreamersTab({ initialStreamers }: { initialStreamers: S
 
               <div className="border-t border-white/10 pt-4">
                 <p className="text-xs text-white/40 uppercase tracking-wider mb-3">Platform Links</p>
-                {([["twitch_url","Twitch URL"],["kick_url","Kick URL"],["youtube_url","YouTube URL"],["twitter_url","X / Twitter URL"],["facebook_url","Facebook URL"],["instagram_url","Instagram URL"]] as const).map(([key, label]) => (
+                {([["twitch_url","Twitch URL"],["kick_url","Kick URL"],["youtube_url","YouTube URL"],["twitter_url","X / Twitter URL"],["facebook_url","Facebook URL"],["instagram_url","Instagram URL"],["tiktok_url","TikTok URL"]] as const).map(([key, label]) => (
                   <FF key={key} label={label}><input className="input-glass" placeholder="https://..." value={form[key as keyof typeof form] as string} onChange={e => setForm({ ...form, [key]: e.target.value })} /></FF>
                 ))}
               </div>

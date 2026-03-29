@@ -125,7 +125,7 @@ export default function AboutPage() {
         <div className="relative">
           <h2 className="text-2xl font-bold text-white mb-3">Ready to meet the team?</h2>
           <p className="mb-8" style={{ color: "rgba(255,255,255,0.40)" }}>Check out the roster and see who&apos;s repping StreamLink.</p>
-          <Link href="/streamers" className="btn-primary px-10 py-3.5">
+          <Link href="/creators" className="btn-primary px-10 py-3.5">
             View the Roster
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
           </Link>

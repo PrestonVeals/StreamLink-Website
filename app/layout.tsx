@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title: "StreamLink — Discover Creators, Join the Community",
   description: "Discover your next favorite creator on StreamLink. Explore live streams, schedules, and a growing community of content creators across every platform.",
   keywords: ["stream team", "gaming", "streamers", "creators", "twitch", "kick", "youtube", "growth", "casual", "multi-game"],
-  icons: { icon: "/favicon.webp" },
+  icons: { icon: "/favicon.svg" },
   openGraph: {
     images: ["/social-preview.png"],
   },

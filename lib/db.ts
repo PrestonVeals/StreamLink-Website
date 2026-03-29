@@ -15,6 +15,7 @@ export interface Streamer {
   twitter_url: string | null;
   facebook_url: string | null;
   instagram_url: string | null;
+  tiktok_url: string | null;
   tags: string | null;
   featured: boolean;
   created_at: string;
@@ -31,6 +32,7 @@ export interface StreamerInput {
   twitter_url?: string | null;
   facebook_url?: string | null;
   instagram_url?: string | null;
+  tiktok_url?: string | null;
   tags?: string | null;
   featured?: boolean;
 }
@@ -247,6 +249,9 @@ function getDb(): LowSync<DbData> & { data: DbData } {
         sorted.forEach((s, i) => { s.sort_order = i; });
         dirty = true;
       }
+      for (const s of dbInstance.data.streamers) {
+        if ((s as { tiktok_url?: string | null }).tiktok_url === undefined) { s.tiktok_url = null; dirty = true; }
+      }
       const needsFeatured = dbInstance.data.streamers.filter(s => (s as { featured?: boolean }).featured === undefined);
       if (needsFeatured.length > 0) {
         needsFeatured.forEach(s => { s.featured = false; });
@@ -410,6 +415,7 @@ export function createStreamer(input: StreamerInput): Streamer {
     twitter_url: input.twitter_url ?? null,
     facebook_url: input.facebook_url ?? null,
     instagram_url: input.instagram_url ?? null,
+    tiktok_url: input.tiktok_url ?? null,
     tags: input.tags ?? null,
     featured: input.featured ?? false,
     created_at: new Date().toISOString(),
@@ -437,6 +443,7 @@ export function updateStreamer(id: number, input: Partial<StreamerInput>): Strea
     twitter_url: input.twitter_url !== undefined ? (input.twitter_url ?? null) : existing.twitter_url,
     facebook_url: input.facebook_url !== undefined ? (input.facebook_url ?? null) : existing.facebook_url,
     instagram_url: input.instagram_url !== undefined ? (input.instagram_url ?? null) : existing.instagram_url,
+    tiktok_url: input.tiktok_url !== undefined ? (input.tiktok_url ?? null) : existing.tiktok_url,
     tags: input.tags !== undefined ? (input.tags ?? null) : existing.tags,
     featured: input.featured !== undefined ? input.featured : existing.featured,
   };

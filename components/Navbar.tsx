@@ -11,7 +11,7 @@ export default function Navbar() {
 
   const links = [
     { href: "/", label: "Home" },
-    { href: "/streamers", label: "Creators" },
+    { href: "/creators", label: "Creators" },
     { href: "/game-servers", label: "Game Servers" },
     { href: "/schedule", label: "Schedule" },
     { href: "/team", label: "Our Team" },
@@ -32,16 +32,15 @@ export default function Navbar() {
       }}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
+        <div className="flex items-center justify-between" style={{ height: 79 }}>
           {/* Logo */}
           <Link href="/" className="flex items-center group flex-shrink-0">
-            <Image
-              src="/logo.webp"
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/logo.svg"
               alt="StreamLink"
-              height={36}
-              width={140}
-              className="object-contain transition-opacity duration-200 group-hover:opacity-90"
-              priority
+              style={{ height: 56, width: 168 }}
+              className="transition-opacity duration-200 group-hover:opacity-90"
             />
           </Link>
 

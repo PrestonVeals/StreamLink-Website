@@ -36,6 +36,7 @@ export async function POST(request: NextRequest) {
       twitter_url: body.twitter_url || null,
       facebook_url: body.facebook_url || null,
       instagram_url: body.instagram_url || null,
+      tiktok_url: body.tiktok_url || null,
       tags: body.tags ? JSON.stringify(body.tags) : null,
     });
 

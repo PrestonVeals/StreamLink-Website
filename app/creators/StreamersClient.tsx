@@ -10,6 +10,7 @@ const PLATFORMS = [
   { key: "youtube_url",   label: "YouTube"   },
   { key: "twitter_url",   label: "X/Twitter" },
   { key: "instagram_url", label: "Instagram" },
+  { key: "tiktok_url",    label: "TikTok"    },
 ] as const;
 
 type PlatformKey = (typeof PLATFORMS)[number]["key"];

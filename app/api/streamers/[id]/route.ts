@@ -41,6 +41,7 @@ export async function PUT(request: NextRequest, { params }: RouteContext) {
       twitter_url: body.twitter_url !== undefined ? body.twitter_url || null : undefined,
       facebook_url: body.facebook_url !== undefined ? body.facebook_url || null : undefined,
       instagram_url: body.instagram_url !== undefined ? body.instagram_url || null : undefined,
+      tiktok_url: body.tiktok_url !== undefined ? body.tiktok_url || null : undefined,
       tags: body.tags !== undefined ? (Array.isArray(body.tags) ? JSON.stringify(body.tags) : body.tags || null) : undefined,
       featured: body.featured !== undefined ? Boolean(body.featured) : undefined,
     });

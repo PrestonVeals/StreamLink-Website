@@ -41,7 +41,7 @@ export default function NotFound() {
           <Link href="/" className="btn-primary">
             Back to Home
           </Link>
-          <Link href="/streamers" className="btn-secondary">
+          <Link href="/creators" className="btn-secondary">
             View Streamers
           </Link>
         </div>

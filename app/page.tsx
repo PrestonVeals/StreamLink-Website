@@ -123,7 +123,7 @@ export default async function HomePage() {
 
           {/* CTA */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link href="/streamers" className="btn-primary text-base px-8 py-3.5">
+            <Link href="/creators" className="btn-primary text-base px-8 py-3.5">
               Meet the Team
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
@@ -176,7 +176,7 @@ export default async function HomePage() {
                 {liveStreamers.map(s => (
                   <Link
                     key={s.id}
-                    href="/streamers"
+                    href="/creators"
                     className="text-sm font-medium px-3 py-1 rounded-lg transition-colors"
                     style={{ background: "rgba(239,68,68,0.15)", border: "1px solid rgba(239,68,68,0.25)", color: "rgba(252,165,165,0.95)" }}
                   >
@@ -185,7 +185,7 @@ export default async function HomePage() {
                 ))}
               </div>
               <Link
-                href="/streamers"
+                href="/creators"
                 className="relative ml-auto text-xs font-medium flex-shrink-0 transition-colors"
                 style={{ color: "rgba(252,165,165,0.55)" }}
               >
@@ -376,7 +376,7 @@ export default async function HomePage() {
                 <p className="text-xs font-semibold tracking-[0.16em] uppercase mb-1" style={{ color: "rgba(167,139,250,0.65)" }}>StreamLink</p>
                 <h2 className="text-2xl font-bold text-white">Featured Members</h2>
               </div>
-              <Link href="/streamers" className="text-sm font-medium transition-colors" style={{ color: "rgba(167,139,250,0.7)" }}>
+              <Link href="/creators" className="text-sm font-medium transition-colors" style={{ color: "rgba(167,139,250,0.7)" }}>
                 View all →
               </Link>
             </div>
@@ -562,7 +562,7 @@ export default async function HomePage() {
               <p className="mb-8" style={{ color: "rgba(255,255,255,0.45)" }}>
                 See who&apos;s on the roster and find your people.
               </p>
-              <Link href="/streamers" className="btn-primary px-10 py-3.5">
+              <Link href="/creators" className="btn-primary px-10 py-3.5">
                 View the Roster
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
